@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Please don't touch the dot</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Seriously, don't.">
+<meta property="og:title" content="Please don't touch the dot">
+<meta property="og:description" content="Seriously, don't.">
+<meta name="theme-color" content="#2a0410">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e01e37'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@75..125,400..700&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
+<script>
+/* ------------------------------------------------------------------
+   THE POEM. A blank line starts a new verse, and each verse gets a page.
+   NAME is optional: it is used at the thumb and in the greeting.
+------------------------------------------------------------------- */
+const NAME = ``;
+const POEM = `
+It's January first, my love, the year is minutes old,
+and of the words that I could say, the first one is your name.
+The fireworks are going up in silver, red, and gold,
+and nothing that they write up there could ever say the same.
+
+Before the last one fades to smoke, before the noise comes back,
+before the world remembers all the things it has to do,
+while midnight is still holding us, all glittering and black,
+I need to tell you something, and it's this: I'm proud of you.
+
+And not the sort that people say because it's nice to hear,
+but something quiet in my chest that's real, and doesn't move,
+that warms each time I think of you, and where you stood last year,
+and just how far you've come since then, with nothing left to prove.
+
+You made it through the kind of days you swore would break you down,
+and carried feelings that you had no words for, not a one.
+You faced what no one could have seen come walking into town,
+and still, and somehow, you are here, to see the year begun.
+
+Life wasn't always gentle, and it didn't go as planned.
+Some nights went on for miles and miles, as if they had no end,
+and mornings came too heavy to be lifted with one hand,
+and you got up, and learned to bear the things you couldn't mend.
+
+You kept on going, quiet, steady, one step at a time,
+and never gave yourself the credit anyone would give.
+You'd shrug, and say it's nothing much, it hardly was a climb,
+but I have seen how much you did, how much you did forgive.
+
+So let me say it clearly, with the year still at the door:
+you have done better than you think, by miles, by leagues, by far.
+You're stronger than you dare believe, and have been long before,
+and I'm so deeply proud of you, the person that you are.
+
+But there's a part more personal, and this is how it goes:
+I love the you who's there when not a single soul can see,
+the tired one, the quiet one, the one nobody knows,
+who doesn't feel like being strong, and doesn't have to be.
+
+Be gentle with her, please, for me. And let her get some rest.
+And tell her, when the room is dark, and I am far away,
+that she is loved as deeply there as held against my chest,
+that love does not get smaller when it comes a longer way.
+
+And as this year begins, know this: I'll walk it by your side,
+through ordinary mornings, with their coffee and their rain,
+through heavy days, the kind of days that make you want to hide,
+through every little victory, through every quiet pain.
+
+I am not going anywhere, not now, not soon, not then.
+I'll say it when you're doubtful, and I'll say it when you're sure,
+and when you need to hear it, I will say it all again,
+as plain as any promise is, as steady, and as pure.
+
+And maybe one day, not too far, we'll see a new year in,
+and not through little messages that cross the miles at night,
+but in one room, with both of us, your shoulder by my chin,
+and underneath the very same sky, turning into light.
+
+We'll count it down from ten to one, and get it wrong, and laugh,
+and hear the neighbors shouting, and the pots, the drums, the bands,
+and I'll have you right there to kiss, and not a photograph,
+and one small hope it's kinder than the last, held in our hands.
+
+Until that night, please carry this, and keep it somewhere warm:
+you're not alone. You're seen. You're loved, and no one has to know.
+This love does not need clapping hands to hold you through a storm,
+and it goes with you, everywhere that you may have to go.
+
+So happy new year, love. I hope this one is soft with you.
+I hope it gives you reasons, more than ever, just to rest,
+instead of things to prove again, and mountains to get through,
+and days when you don't have to be the bravest or the best.
+
+I hope good news will find you on a day you don't expect,
+that strangers will be kind, and that your favorite song comes on,
+that mirrors tell the truth to you, with nothing to correct,
+and that you sleep the whole night through, and wake up after dawn.
+
+And please don't ever let yourself forget the miles you've made,
+each step it took to get you here, to midnight, and to this,
+the times you went on anyway, although you were afraid.
+Each one of them deserves a cheer, a candle, and a kiss.
+
+I'm proud of you. I'm grateful for you. Both of those will last
+long after all the smoke has cleared, and all the streets are swept.
+When this new year is not so new, and then becomes the past,
+I'll still be keeping every word, like promises are kept.
+
+And in whatever kind of year the calendar may send,
+the good one, or the hard one, or the one that's in between,
+I'll choose you at the start of it, and choose you at the end,
+and choose you on the ordinary days that go unseen.
+
+The last one fades. The noise comes back. There's so much left to do,
+but this, the first thing of my year, at midnight, was for you.
+`;
+</script>
+<style>
+:root{--bg:#2a0410;--ink:#fff;--w:70%}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:600 16px/1.35 Fredoka,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#pair{pointer-events:none}
+#gl{touch-action:none;cursor:pointer}
+#age{position:fixed;left:max(18px,2.4vw);top:max(16px,env(safe-area-inset-top));margin:0;font-weight:800;font-size:clamp(23px,3.1vw,42px);line-height:1.1;font-stretch:var(--w);font-variant-numeric:tabular-nums;pointer-events:none;min-height:44px;display:flex;align-items:center;transition:color .3s;max-width:calc(100vw - 190px)}
+#clock{position:fixed;left:max(18px,2.4vw);top:calc(max(16px,env(safe-area-inset-top)) + 45px);margin:0;pointer-events:none;transition:color .3s;white-space:nowrap}
+.clk{font-size:15px;font-weight:600;line-height:20px;font-variant-numeric:tabular-nums}
+.clk.near{background:#fff;color:#c8102e;padding:3px 10px;border-radius:14px;box-shadow:0 0 0 2px #c8102e}
+#clock{display:flex;align-items:center;gap:7px}#orb{width:18px;height:18px;border:2px solid var(--ink);border-radius:50%;position:relative;flex:none}#orb::before{content:'';position:absolute;inset:4px;border-radius:50%;background:#ffc93c}#orb::after{content:'';position:absolute;left:4px;top:-4px;width:6px;height:6px;border-radius:50%;background:var(--ink);transform-origin:3px 11px;transform:rotate(var(--sec,0deg))}
+#keys{position:fixed;right:max(14px,2vw);top:max(14px,env(safe-area-inset-top));display:flex;gap:6px}
+button{font:600 15px Fredoka,system-ui,sans-serif;min-height:44px;padding:0 14px;border:2.5px solid var(--ink);border-radius:22px;background:var(--bg);color:var(--ink);cursor:pointer;transition:color .3s,background .3s,border-color .3s}
+button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#talk{position:fixed;left:max(18px,2.4vw);bottom:max(20px,2.6vw,env(safe-area-inset-bottom));width:min(34vw,520px);pointer-events:none;transition:color .3s}
+#say{margin:0;font-size:clamp(22px,2.5vw,36px);line-height:1.22;font-stretch:var(--w);text-wrap:balance;opacity:0}
+#say.on{opacity:1;transition:opacity .35s}
+#hint{width:max-content;margin:12px 0 0;font-size:15px;font-weight:500;min-height:1.35em;opacity:0;transition:opacity .4s}
+#hint.on{opacity:1}
+#poem{position:fixed;opacity:0;pointer-events:none;color:var(--ink);width:max-content;max-width:calc(100vw - 40px);transition:opacity .12s}
+#poem.on{opacity:1;transition-duration:.45s}
+#poem h2,#whole h2{color:#c8102e;margin:0 0 .45em;font:700 2.5em/1.05 Fredoka,sans-serif;text-wrap:balance}
+#poem p,#whole p{margin:0 0 .28em;padding-left:1.1em;text-indent:-1.1em;font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.5;text-wrap:balance}
+#poem p.lead{padding:0;text-indent:0;font:600 1em/1.35 Fredoka,sans-serif}
+#turn,#end{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));text-align:center;margin:0;font-size:15px;font-weight:500;pointer-events:none;transition:color .3s}
+#end{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#end button{pointer-events:auto}
+#whole{position:fixed;inset:0;overflow:auto;background:#fff0ea;color:#2b0210;--ink:#2b0210;--bg:#fff0ea;padding:0 20px 60px;user-select:text;-webkit-user-select:text;font-size:clamp(17px,1.5vw,21px);z-index:2}
+#whole article{width:fit-content;max-width:100%;margin:0 auto}#whole section{margin:0 0 1.5em}
+#bar{position:sticky;top:0;background:inherit;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) 0 10px;margin-bottom:14px}
+@media(max-width:560px){.clk{font-size:14px}#age{font-size:clamp(15.5px,5vw,26px);font-stretch:var(--wa);max-width:calc(100vw - 178px);text-wrap:balance}#keys button,#end button{padding:0 11px;font-size:14px}}
+@media(max-aspect-ratio:115/100){#talk{width:auto;right:18px}#say{font-size:clamp(20px,5.7vw,34px)}}
+</style>
+</head>
+<body>
+<canvas id="gl" role="img" aria-label="Thousands of dots that act out the history of the universe"></canvas>
+<canvas id="pair" aria-hidden="true"></canvas>
+<p id="age"></p>
+<p id="clock" role="timer"><i id="orb"></i><span class="clk" id="clk"></span></p>
+<div id="keys"><button type="button" id="skip" hidden>Just the poem</button><button type="button" id="back" hidden>Back</button><button type="button" id="snd" aria-pressed="false">Sound off</button></div>
+<div id="talk"><p id="say" aria-live="polite"></p><p id="hint"></p></div>
+<div id="poem"></div>
+<p id="turn" hidden></p>
+<div id="end" hidden><button type="button" id="open">Read it on one page</button><button type="button" id="again">Touch the dot again</button></div>
+<div id="whole" hidden><div id="bar"><span class="clk"></span><button type="button" id="shut">Close</button></div><article></article></div>
+
+<!-- Every dot is simulated on the graphics card: a spring to its place in the
+     current picture, plus heat, explosions and whatever the finger is doing. -->
+<script type="x-shader" id="vsMove">#version 300 es
+precision highp float;
+in vec4 aPos; in vec3 aVel; in vec4 aCol;   // state: xyz+size, velocity, colour
+in vec4 aTo; in vec4 aTint; in vec4 aRnd;   // target xyz + spin, colour + size
+out vec4 oPos; out vec3 oVel; out vec4 oCol;
+uniform float uDt, uT, uAge, uK, uC, uJit, uLag, uBoom, uFade, uUnit;
+uniform vec3 uPtr, uMid; uniform mat3 uRot;
+vec3 hash(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }
+void main() {
+  vec3 p = aPos.xyz, v = aVel; float size = aTint.a;
+  if (aTo.w > 9.) {                          // a firework: one very small big bang
+    float id = aTo.w - 10., T = 3. + id * .37, c = uT / T + id * .381, ph = fract(c);
+    vec3 h = hash(vec3(id * 7., floor(c), 3.)) - .5;
+    float z = aRnd.x * 2. - 1., az = aRnd.y * 6.28318, s = sqrt(1. - z * z);
+    vec3 to = uMid + aTo.xyz + h * uUnit * vec3(.5, .35, 0.) + (mod(id, 2.) > .5 ? vec3(sin(az) * sin(az) * sin(az), (13. * cos(az) - 5. * cos(2. * az) - 2. * cos(3. * az) - cos(4. * az)) / 16., .2 * z) * sqrt(.45 + .55 * aRnd.x) * 1.15 : vec3(cos(az) * s, sin(az) * s, z)) * uUnit * (.42 + .16 * h.x) * (.8 + .2 * aRnd.z) * (1. - exp(-5. * ph));
+    to.y -= ph * ph * uUnit * .3;
+    size *= ph < .03 ? 0. : smoothstep(1., .4, ph) * step(aRnd.w, 1.4 - ph);
+    float f = 1. - exp(-uDt * 26.);
+    oPos = vec4(mix(p, to, f), mix(aPos.w, size, 1. - exp(-uDt * 16.))); oVel = vec3(0.);
+    oCol = vec4(mix(aCol.rgb, aTint.rgb, 1. - exp(-uDt * 8.)), 1.); return;
+  }
+  bool letter = aTo.w < -4.; float a = letter ? 0. : aTo.w * uT, c = cos(a), s = sin(a);
+  vec3 to = uMid + uRot * vec3(c * aTo.x + s * aTo.z, aTo.y, c * aTo.z - s * aTo.x);
+  float go = smoothstep(0., .45, uAge - aRnd.x * uLag);
+  vec3 d = to - p, f = (d + cross(vec3(0., 0., .45), d)) * uK * go - v * uC * mix(.3, 1., go);
+  f += (hash(vec3(float(gl_VertexID), floor(uT * 24.), 1.)) - .5) * uJit;
+  vec2 q = p.xy - uPtr.xy; f.xy += q / (length(q) + 1.) * uPtr.z * exp(-dot(q, q) / 7000.);
+  vec3 o = p - uMid; v += o / (length(o) + .01) * uBoom * (.12 + 1.5 * aRnd.y * aRnd.z);
+  v += f * uDt; p += v * uDt;
+  size *= smoothstep(0., .06, aRnd.w * .96 + .04 - uFade);
+  oPos = vec4(p, mix(aPos.w, size, (1. - exp(-uDt * 5.)) * go)); oVel = v;
+  oCol = vec4(mix(aCol.rgb, aTint.rgb, (1. - exp(-uDt * 4.)) * go), letter ? 0. : 1.);
+}
+</script>
+<script type="x-shader" id="fsNone">#version 300 es
+precision mediump float; out vec4 o; void main() { o = vec4(0.); }
+</script>
+<script type="x-shader" id="vsDot">#version 300 es
+precision highp float;
+in vec4 aPos; in vec4 aCol; out vec3 vC; out float vR; flat out int vK; uniform float uCute;
+uniform vec2 uHalf; uniform float uDpr, uShow; uniform vec4 uBox[4]; uniform vec3 uHole;
+float sd(vec2 p, vec2 b) { vec2 q = abs(p) - b; return length(max(q, 0.)) + min(max(q.x, q.y), 0.); }
+void main() {
+  float s = 1100. / max(60., 1100. - aPos.z); vec2 q = aPos.xy * s; float r = min(aPos.w * s, 30.);
+  for (int i = 0; i < 4; i++) r *= mix(1., smoothstep(-4., 22., sd(q - uBox[i].xy, uBox[i].zw)), aCol.a);   // make room for the words
+  r *= mix(uShow, 1., aCol.a);
+  if (uHole.z > 0.) r *= smoothstep(uHole.z * .85, uHole.z * 1.5, length(q - uHole.xy));
+  vK = 0; int id = gl_VertexID % 7;
+  if (aCol.a > .5 && uCute > 1.5 && r > 3.) { vK = id < 5 ? 2 : 3; r *= 2.; } else if (aCol.a > .5 && uCute > .5 && r > 6.) { vK = id < 3 ? 1 : id < 5 ? 3 : id < 6 ? 2 : 0; r *= 1.35; }
+  gl_Position = r < .12 ? vec4(3., 3., 3., 1.) : vec4(q / uHalf, clamp(-aPos.z / 4000., -.99, .99), 1.);
+  vR = max(1., r * uDpr); gl_PointSize = vR; vC = aCol.rgb;
+}
+</script>
+<script type="x-shader" id="fsDot">#version 300 es
+precision highp float;
+in vec3 vC; in float vR; flat in int vK; out vec4 o;
+void main() {
+  vec2 p = gl_PointCoord * 2. - 1.; p.y = -p.y; float a;
+  if (vK == 0) a = (1. - length(p)) * vR * .5 + .5;
+  else {
+    float f; if (vK == 1) { p = p * 1.22 + vec2(0., -.08); float q = dot(p, p) - .82; f = q * q * q - p.x * p.x * p.y * p.y * p.y; } else if (vK == 2) f = sqrt(abs(p.x)) + sqrt(abs(p.y)) - 1.02; else f = length(p) - (.7 + .24 * cos(5. * atan(p.x, p.y)));
+    a = .5 - f / max(fwidth(f), 1e-4);
+  }
+  a = clamp(a, 0., 1.); if (vR < 2.5) a = max(a, .8); if (a < .3) discard; o = vec4(vC, a);
+}
+</script>
+<script type="x-shader" id="vsBg">#version 300 es
+in vec2 aP; void main() { gl_Position = vec4(aP, .999, 1.); }
+</script>
+<script type="x-shader" id="fsBg">#version 300 es
+precision highp float; out vec4 o; uniform vec3 uA, uB, uWipe;
+void main() { o = vec4(mix(uB, uA, smoothstep(-1., 1., length(gl_FragCoord.xy - uWipe.xy) - uWipe.z)), 1.); }
+</script>
+
+<script>
+const $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k, TAU = Math.PI * 2;
+const smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+const C = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+let seed = 1; const rand = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const h3 = (x, y, z) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1274126177) | 0; n = Math.imul(n ^ n >>> 13, 1274126177); return ((n ^ n >>> 16) >>> 0) / 4294967296; };
+const noise = (x, y, z) => { const a = Math.floor(x), b = Math.floor(y), c = Math.floor(z), f = t => t * t * (3 - 2 * t), u = f(x - a), v = f(y - b), w = f(z - c); const l = (k, j) => lerp(h3(a, b + j, c + k), h3(a + 1, b + j, c + k), u); return lerp(lerp(l(0, 0), l(0, 1), v), lerp(l(1, 0), l(1, 1), v), w); };
+const fbm = (x, y, z, o = 4) => { let s = 0, a = .5; for (let i = 0; i < o; i++) { s += a * noise(x, y, z); x *= 2.03; y *= 2.03; z *= 2.03; a *= .5; } return s / (1 - Math.pow(.5, o)); };
+
+/* ---------- dates ---------- */
+const now0 = new Date(), NY = now0.getMonth() >= 6 ? now0.getFullYear() + 1 : now0.getFullYear();
+const who = NAME.trim();
+const T0 = new Date(NY, 0, 1).getTime(), lap = () => { const h = (Date.now() - T0) / 36e5, tail = 'by setting off some very small big bangs.'; return h >= 0 && h < 3 ? `Just now the Earth finished another lap of the Sun, and everyone is celebrating ${tail}` : h >= -24 && h < 0 ? `Tonight the Earth finishes another lap of the Sun, and everyone celebrates ${tail}` : h >= 3 && h < 30 ? `Last night the Earth finished another lap of the Sun, and everyone celebrated ${tail}` : `At New Year the Earth finishes another lap of the Sun, and everyone celebrates ${tail}`; };
+const VERSES = POEM.trim().split(/\n\s*\n/).map(v => v.split('\n').map(l => l.trim()).filter(Boolean));
+
+/* ---------- the dots ---------- */
+const cv = $('gl'), gl = cv.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'high-performance'});
+const small = Math.min(innerWidth, innerHeight) < 560, N = small ? 24000 : 46000, G0 = small ? 2.5 : 3.1;
+const TO = new Float32Array(N * 4), TINT = new Float32Array(N * 4);
+let W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1), stage = {x: 0, y: 0, w: 1, h: 1, cx: 0, cy: 0, S: 1}, wide = true;
+const put = (i, x, y, z, w, c, s) => { i *= 4; TO[i] = x; TO[i + 1] = y; TO[i + 2] = z; TO[i + 3] = w; TINT[i] = c[0]; TINT[i + 1] = c[1]; TINT[i + 2] = c[2]; TINT[i + 3] = s; };
+const pick = a => a[Math.floor(rand() * a.length)];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const field = (from, cols, sz, some = 1, spread = 1.5, zz = 420) => { for (let i = from; i < N; i++) put(i, (rand() - .5) * W * spread, (rand() - .5) * H * spread, (rand() - .6) * zz * 2, 0, pick(cols), rand() < some ? sz() : 0); };
+// a tidy honeycomb of dots wherever fn(x, y) names a colour; x, y in screen pixels
+const comb = (r, fn, share = .9) => {
+  let g = G0, L; for (let k = 0; k < 4; k++) {
+    L = []; let row = 0; for (let y = r.y; y < r.y + r.h; y += g * .866, row++) for (let x = r.x + (row & 1) * g / 2; x < r.x + r.w; x += g) { const c = fn(x, y); if (c) L.push([x, y, c]); }
+    if (L.length <= N * share) break; g *= Math.sqrt(L.length / (N * share * .96));
+  }
+  L.g = g; return shuffle(L);
+};
+const lay = (L, i0, cx, cy, amb, depth = 14) => { // place a honeycomb, then hide the spare dots behind it or scatter them
+  L.forEach(([x, y, c], j) => put(i0 + j, x - cx, cy - y, (rand() - .5) * depth, 0, c, L.g * .97));
+  for (let i = i0 + L.length; i < N; i++) { const l = L.length ? pick(L) : [cx, cy, [0, 0, 0]]; if (amb && i % 14 === 0) put(i, (rand() - .5) * W * 1.4, (rand() - .5) * H * 1.4, -260, 0, amb, 3 + rand() * 3); else put(i, l[0] - cx, cy - l[1], -30, 0, l[2], 0); }
+};
+const paint = (r, uw, uh, draw, share) => { // draw a small picture, then read it back as dots
+  const u = Math.min(r.w / uw, r.h / uh), w = Math.ceil(uw * u), h = Math.ceil(uh * u), c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', {willReadFrequently: true});
+  x.translate(w / 2, h / 2); x.scale(u, u); draw(x); const px = x.getImageData(0, 0, w, h).data, ox = r.x + (r.w - w) / 2, oy = r.y + (r.h - h) / 2;
+  const L = comb({x: ox, y: oy, w, h}, (X, Y) => { const i = (Math.floor(Y - oy) * w + Math.floor(X - ox)) * 4; return px[i + 3] > 130 ? [px[i] / 255, px[i + 1] / 255, px[i + 2] / 255] : null; }, share); L.u = u; return L;
+};
+const ball = (i0, n, cx, cy, R, fn, w = 0, size) => { const s = size || Math.sqrt(4 * Math.PI * R * R / n) * 1.12; for (let j = 0; j < n; j++) { const y = 1 - 2 * (j + .5) / n, r = Math.sqrt(1 - y * y), a = j * 2.399963, X = Math.cos(a) * r, Z = Math.sin(a) * r, o = fn(X, y, Z, j), k = o[1] || 1; put(i0 + j, cx + X * R * k, cy + y * R * k, Z * R * k, w, o[0], s * (o[2] ?? 1)); } return i0 + n; };
+const worm = (x, b, r0, r1) => { for (let i = 0; i <= 70; i++) { const t = i / 70, m = 1 - t, X = m * m * m * b[0] + 3 * m * m * t * b[2] + 3 * m * t * t * b[4] + t * t * t * b[6], Y = m * m * m * b[1] + 3 * m * m * t * b[3] + 3 * m * t * t * b[5] + t * t * t * b[7]; x.beginPath(); x.arc(X, Y, lerp(r0, r1, t), 0, TAU); x.fill(); } };
+const oval = (x, X, Y, a, b, r = 0) => { x.beginPath(); x.ellipse(X, Y, a, b, r, 0, TAU); x.fill(); };
+
+const dino = x => {
+  x.fillStyle = '#ffc93c'; oval(x, .95, -.62, .24, .24);
+  x.fillStyle = '#f27a86'; x.beginPath(); x.moveTo(-1.5, .84); x.quadraticCurveTo(-.9, .6, -.2, .8); x.quadraticCurveTo(.6, .98, 1.5, .7); x.lineTo(1.5, 1); x.lineTo(-1.5, 1); x.fill();
+  x.fillStyle = '#8a0c26'; for (const [X, Y] of [[-.12, .3], [.5, .3]]) worm(x, [X, Y, X, .5, X + .02, .65, X + .02, .8], .12, .1);
+  x.fillStyle = '#d91e3c'; worm(x, [.45, .1, .85, .12, 1.05, .55, 1.44, .3], .25, .02); oval(x, .15, .14, .56, .34, .04);
+  worm(x, [-.2, .06, -.72, .0, -.62, -.55, -.88, -.76], .27, .075); oval(x, -.98, -.78, .17, .095, -.12);
+  for (const [X, Y] of [[-.28, .3], [.36, .32]]) worm(x, [X, Y, X, .55, X - .02, .7, X - .02, .86], .135, .11);
+  x.fillStyle = '#ffb3b8'; oval(x, .1, .35, .36, .1, .04);
+  x.fillStyle = '#ffd76a'; for (const [X, Y, r] of [[-.1, -.08, .06], [.1, -.13, .075], [.32, -.09, .06], [.52, .0, .05], [-.38, -.08, .045], [-.56, -.27, .036], [-.68, -.47, .03], [.76, .14, .04], [.97, .3, .03]]) oval(x, X, Y, r, r * .8);
+  x.fillStyle = '#fff'; oval(x, -.97, -.82, .04, .045); x.fillStyle = '#2b0210'; oval(x, -.98, -.815, .022, .028); x.strokeStyle = '#2b0210'; x.lineWidth = .016; x.beginPath(); x.arc(-1.06, -.78, .07, .3, 1.5); x.stroke();
+  x.fillStyle = '#a50f2d'; for (const [X, s] of [[-1.28, 1], [1.2, .8], [.9, .5]]) for (let i = -3; i <= 3; i++) worm(x, [X, .96, X + i * .03 * s, .8, X + i * .07 * s, .7, X + i * .105 * s, .68 + Math.abs(i) * .035 * s], .02 * s, .006);
+};
+const glass = x => {
+  x.fillStyle = '#f2808a'; oval(x, .08, .87, .62, .085);
+  x.save(); x.rotate(.17); x.fillStyle = '#d91e3c'; x.fillRect(.09, -1.02, .085, 1.4); x.fillStyle = '#fff'; for (let i = 0; i < 6; i++) x.fillRect(.09, -.98 + i * .16, .085, .07); x.restore();
+  const side = (t, k = 1) => (lerp(.5, .4, (t + .72) / 1.56)) * k; // half width at height t
+  x.fillStyle = '#6cc3ea'; x.beginPath(); x.moveTo(-side(-.3, .92), -.3); x.lineTo(side(-.3, .92), -.3); x.lineTo(side(.78, .9), .78); x.lineTo(-side(.78, .9), .78); x.fill();
+  x.fillStyle = '#95d6f2'; x.beginPath(); x.moveTo(-side(-.3, .92), -.3); x.lineTo(-side(-.3, .5), -.3); x.lineTo(-side(.78, .5), .78); x.lineTo(-side(.78, .9), .78); x.fill();
+  x.fillStyle = '#c8ebf9'; oval(x, 0, -.3, side(-.3, .92), .07); x.fillStyle = '#ffffff'; oval(x, -.05, -.31, .2, .028);
+  x.fillStyle = '#e9f8ff'; for (const [X, Y, r] of [[.22, .5, .035], [.27, .3, .025], [-.05, .62, .028], [.12, .02, .03], [-.22, .1, .02]]) oval(x, X, Y, r, r);
+  x.strokeStyle = '#7a0b22'; x.lineWidth = .045; x.lineJoin = x.lineCap = 'round'; x.beginPath(); x.moveTo(-.5, -.72); x.lineTo(-.4, .84); x.lineTo(.4, .84); x.lineTo(.5, -.72); x.stroke(); x.lineWidth = .03; x.beginPath(); x.ellipse(0, -.72, .5, .07, 0, 0, TAU); x.stroke();
+};
+const ridge = (X, Y) => { // a fingerprint is just interference with a good publicist
+  const e = X * X / .56 + Y * Y / .98; if (e > 1 || fbm(X * 9 + 40, Y * 9, 7, 2) > .5 + (1 - e) * 1.2) return null;
+  const y = Y + .08, a = Math.atan2(y, X), wh = Math.hypot(X * 1.2, y * .86) * 62 + a, ar = (y - X * X * .5) * 58, k = smooth(.25, .62, Y + Math.abs(X) * .15), w = lerp(wh, ar, k) + fbm(X * 2.2 + 9, Y * 2.2, 3, 3) * 9;
+  return Math.sin(w) > -.12;
+};
+const HOT = ['#4a0514', '#8a0c26', '#ff5a5f', '#ff9a8f', '#ffd0c2', '#ffe9a8', '#ffffff'].map(C);
+const sky = ['#ffffff', '#ffe9b0', '#ffc2cc', '#ff9d8a'].map(C), STAR = () => rand() < .93 ? 1.1 + rand() * 1.6 : 3 + rand() * 3.4;
+
+/* ---------- the story ---------- */
+const yr = 7.4991; // log10 of the seconds in a year
+const SCENES = [
+  { bg: '#2a0410', ink: '#fff3ea', t: [-43], age: ['No time yet'], w: 78, k: 60, c: 10, jit: 3400, mug: (b, t) => [0, 0, small ? 40 : 52, {mouth: idleN ? 0 : 1, sleep: !idleN, zz: !idleN}, 'c'], mid: 'c',
+    say: ["This is everything, packed into one dot. Please don't touch it."], idle: ['Really. Leave it alone.', "Fine. It's not as if anything else is happening."],
+    make: () => ball(0, N, 0, 0, small ? 40 : 52, (x, y) => [C(y < -.45 ? '#ffd3c4' : '#fff3ea')], 0, small ? 2.6 : 3) },
+  { bg: '#fff3ea', ink: '#2b0210', cute: 1, t: [-6, -6], age: ['0.000001 seconds in', '0.000001 seconds in'], w: 68, k: 1.1, c: 1.7, jit: 900, lag: 0, boom: 3600, mid: 'c', wipe: .5, sfx: 'bang',
+    say: ['You touched it.', "Fine. Everything that happens from here on is your doing."],
+    make: () => { const q = ['#e01e37', '#ff6b7a', '#ff9fb0', '#ffc93c', '#8a0c26', '#ff4a3d'].map(C); field(0, q, () => rand() < .9 ? 1.6 + rand() * 3.4 : 7 + rand() * 13); } },
+  { bg: '#ffd6d6', ink: '#2b0210', cute: 1, t: [0, 0], age: ['1 second in', '1 second in'], w: 72, k: 3, c: 3, jit: 1500, mid: 'c', hole: 2.2, tags: true,
+    say: ['Somewhere in the mess is a proton. Positive, sometimes annoyingly so.', 'And over there is an electron. Negative, but good company.'],
+    make: () => field(0, ['#f27a86', '#ff9fb0', '#ffffff', '#ffb3b8', '#ffd76a'].map(C), () => rand() < .93 ? 2 + rand() * 4 : 7 + rand() * 9, .5),
+    pair: (b, t) => b ? {p: [-.48, -.12], e: [.52 + .05 * Math.sin(t * 2), .3 + .06 * Math.cos(t * 2.7)], s: 1.9} : {p: [0, 0], e: [2.6, 1.4], s: 1.9, noE: true} },
+  { bg: '#ff4a3d', ink: '#2b0210', cute: 1, t: [2.2553], age: ['3 minutes in'], w: 76, k: 5, c: 2.2, jit: 26000, mid: 'c', hole: 1.7, tags: true,
+    say: ["They're attracted to each other. But it's a billion degrees, and nobody can settle down in that."],
+    make: () => field(0, ['#c8102e', '#ff8a5c', '#ffffff', '#ffc93c', '#ffd6c9'].map(C), () => rand() < .9 ? 2 + rand() * 4 : 7 + rand() * 9, .85),
+    pair: (b, t) => { const c = t / 2.3, f = c % 1, n = Math.floor(c), r = f < .8 ? lerp(1.05, .3, smooth(0, .8, f)) : lerp(.3, 1.05, smooth(.8, .92, f)), a = n * 2.1 + .5 + f * .8, q = f > .78 && f < .86 ? .05 : 0; return {p: [-.12 + q * Math.sin(t * 60), .05 + q], e: [-.12 + Math.cos(a) * r, .05 + Math.sin(a) * r * .75], s: 1.6, shock: f > .8}; } },
+  { bg: '#c8102e', ink: '#ffffff', cast: [['heart', .8, -.82, .55], ['heart', -.82, .8, .4]], t: [5.5798 + yr, 5.5798 + yr], age: ['380,000 years in', '380,000 years in'], w: 82, k: 12, c: 5, hole: 1.8, bind: .8, sfx: 'snap',
+    say: ['It takes 380,000 years for things to cool down. And then, finally, the electron stays.', "Together they're called hydrogen. It's early days."],
+    make: () => { const {cx, cy, w, h} = stage, a = Math.min(w / 2, h) * .98, b = a / 2, L = comb({x: cx - a, y: cy - b, w: 2 * a, h: 2 * b}, (x, y) => { const X = (x - cx) / a, Y = (y - cy) / b; if (X * X + Y * Y > 1) return null; const s = Math.sqrt(1 - Y * Y * .98), v = clamp((fbm(X / s * 5 + 9, Y * 3.4 + 4, 2, 5) - .5) * 3.6 + .5, 0, .999); return HOT[Math.floor(v * 7)]; }); lay(L, 0, cx, cy, C('#dd3a4e')); },
+    pair: () => ({p: [0, 0], s: 1.7, bound: true}) },
+  { bg: '#140206', ink: '#ffffff', t: [8 + yr], age: ['100 million years in'], w: 86, k: 2, c: 3, mid: 'c',
+    say: ['Then the lights go out for a hundred million years. There are no stars yet. Nothing is on.'],
+    make: () => field(0, [C('#24060d'), C('#1c040a')], () => 2 + rand() * 4, .5), pair: () => ({p: [0, .1], s: 1.7, bound: true, dark: true}) },
+  { bg: '#8f0d22', cute: 2, mug: (b, t) => [0, 0, stage.S * .46, {mouth: b ? 1 : 3}], cast: [['star', -.8, -.7, .7], ['star', .86, .5, .55], ['star', .5, -.92, .42]], ink: '#ffffff', t: [8.3 + yr, 8.845 + yr], age: ['200 million years in', '700 million years in'], w: 90, k: 16, c: 5.5, jit: 2600, spin: 1, sfx: 'glow',
+    say: ['The first stars switch on, so bright that they knock almost every electron clean off its proton.', 'Scientists call this reionization. The electron calls it a break.'],
+    make: () => { const R = stage.S * .6, c = ['#ffd45e', '#ffe9a8', '#ffc93c', '#ffdf85'].map(C); let i = ball(0, Math.floor(N * .62), 0, 0, R, (x, y, z) => { const v = fbm(x * 4 + 5, y * 4, z * 4, 4); return [c[v < .42 ? 2 : v < .52 ? 0 : v < .6 ? 1 : 3], 1 + (v - .5) * .05]; }, .14); const m = Math.floor(N * .84); for (; i < m; i++) { const a = rand() * TAU, ray = Math.pow(.5 + .5 * Math.cos(a * 14), 5), r = R * (1.06 + Math.pow(rand(), 1.8) * (.16 + .5 * ray)); put(i, Math.cos(a) * r, Math.sin(a) * r, (rand() - .5) * 20, 0, pick(c), 1.6 + rand() * 2.6); } field(i, sky, STAR, .35, 2.4, 0); for (; i < N; i++) TO[i * 4 + 2] = -500; },
+    pair: (b, t) => b || t > 1.5 ? {p: [-.86, -.72], e: [.92, .8 + .04 * Math.sin(t * 2)], s: 1.25, away: true, sad: true} : {p: [-.2, -.86], s: 1.25, bound: true} },
+  { bg: '#3d0616', cute: 2, cast: [['planet', -.72, -.72, .95], ['ufo', .78, -.78, .8], ['comet', .8, .78, .7]], ink: '#ffffff', t: [9.602 + yr, 9.602 + yr], age: ['4 billion years in', '4 billion years in'], w: 94, k: 9, c: 4.2, tilt: 1.02, lag: .5, hole: 1.6, bind: 1.6, sfx: 'snap',
+    say: ['A few billion years later they find each other again, in a galaxy of a hundred billion stars.', 'All electrons are exactly identical, so it might be a different one. Nobody brings it up.'],
+    make: () => { const R = Math.min(stage.w * .5, stage.S * 1.5), c = ['#fff3cf', '#ffd45e', '#ffffff', '#ff9fb0', '#f0566c', '#ffc93c'].map(C), n = Math.floor(N * .88); for (let i = 0; i < n; i++) { const core = rand() < .2, r = core ? Math.pow(rand(), 1.6) * .24 : .1 + Math.pow(rand(), .75) * .9, arm = Math.floor(rand() * 2) * Math.PI, sp = (rand() + rand() + rand() - 1.5) * (.34 + .24 * (1 - r)), a = core ? rand() * TAU : arm + 3.1 * Math.log(r + .06) + sp, th = (rand() - .5) * (core ? .22 * (1 - r * 3) : .035), q = rand(), k = core ? (q < .5 ? 0 : 1) : Math.abs(sp) < .07 && q < .3 ? 5 : q < .3 ? 2 : q < .65 ? 3 : 4; put(i, Math.cos(a) * r * R, th * R, Math.sin(a) * r * R, .1 / (r + .22), c[k], k === 5 ? 3 + rand() * 3 : 1.3 + rand() * 2.2); } field(n, sky, STAR, .3, 2.4, 0); for (let i = n; i < N; i++) TO[i * 4 + 2] = -600; for (let i = n; i < N; i++) TO[i * 4 + 1] = (rand() - .5) * H * 3; },
+    pair: (b, t) => b || t > 1.5 ? {p: [.42, -.2], s: 1.25, bound: true} : {p: [-1, -.75], e: [1.1, .8], s: 1.25} },
+  { bg: '#6a0a24', mug: (b, t) => b ? null : preT > 0 ? [0, 0, stage.S * .2, {mouth: 2}, 'now'] : null, cast: b => b ? [['star', .84, -.74, .6], ['star', -.86, -.62, .42]] : [['rocket', -.86, -.76, .8, {scared: true}]], ink: '#ffffff', t: [9.954 + yr, 9.954 + yr], age: ['9 billion years in', '9 billion years in'], w: 98, k: 7, c: 3, pre: .75, boom: 1500, sfx: 'bang', hole: 1.5,
+    say: ['Meanwhile a star nearby blows up, which is upsetting, but it does throw oxygen everywhere.', "They move in with an oxygen and another hydrogen. It's crowded, but the chemistry is good."],
+    make: b => {
+      const S = stage.S;
+      if (b) { const O = ['#ff5a5f', '#ff7d7a', '#e8364a'].map(C), h = ['#ffffff', '#ffeae2', '#ffd3cb'].map(C); let i = ball(0, Math.floor(N * .7), 0, S * .14, S * .5, (x, y, z) => [O[y < -.35 ? 2 : fbm(x * 3, y * 3, z * 3 + 5, 2) > .55 ? 1 : 0]]); i = ball(i, Math.floor(N * .2), -S * .56, -S * .32, S * .27, (x, y) => [h[y < -.3 ? 2 : y < .2 ? 1 : 0]]); field(i, ['#8a1836', '#7c1230'].map(C), () => 3 + rand() * 5, .35); for (; i < N; i++) TO[i * 4 + 2] = -500; return; }
+      const c = ['#ff6b5a', '#ffc93c', '#ff9fb0', '#e01e37', '#ffffff'].map(C); let i = ball(0, Math.floor(N * .9), 0, 0, S * .82, (x, y, z) => { const v = Math.abs(fbm(x * 3.2 + 8, y * 3.2, z * 3.2, 5) - .5) * 2, f = fbm(x * 1.6, y * 1.6 + 5, z * 1.6, 2); return [c[v < .05 ? 4 : v < .12 ? (f > .5 ? 1 : 0) : f > .52 ? 2 : f > .44 ? 3 : 0], .86 + f * .34 - v * .5, v < .22 ? 1.15 : v < .4 ? .55 : 0]; }, .05); i = ball(i, Math.floor(N * .02), 0, 0, 12, () => [[1, 1, 1]]); field(i, sky, STAR, .5, 2.4, 0); for (; i < N; i++) TO[i * 4 + 2] = -500; },
+    pair: b => b ? {p: [.56, -.32], s: 1.55, bound: true, mates: true} : {p: [.82, -.84], s: 1.15, bound: true, stare: [0, 0]} },
+  { bg: '#2c0512', mug: b => [0, .06, stage.S * .5, b ? {mouth: 3} : {mouth: -1, angry: true, light: true}], cast: b => [['moon', -.86, -.7, .85, {sleep: !!b}], ['rocket', .86, b ? -.72 : .74, .75]], ink: '#ffffff', t: [9.968 + yr, 9.978 + yr], age: ['9.3 billion years in', '9.5 billion years in'], w: 102, k: 14, c: 5, hole: 1.45, sway: .5,
+    say: ["Now they're water, and they land on a planet. It's mostly lava. It gets better.", 'There. Oceans.'],
+    make: b => { const R = stage.S * .8, lava = ['#4a0a18', '#7a1020', '#e8301f', '#ff8a3d', '#ffd45e'].map(C), wet = ['#6cc3ea', '#8dd3f3', '#ff97a3', '#f0687a', '#ffe3c2', '#ffffff'].map(C); let i = ball(0, Math.floor(N * .74), 0, 0, R, (x, y, z) => { const v = fbm(x * 1.9 + 3, y * 1.9 + 7, z * 1.9, 5); if (!b) { const r = Math.abs(fbm(x * 3 + 3, y * 3 + 7, z * 3, 4) - .5) * 2; return [lava[r < .035 ? 4 : r < .08 ? 3 : r < .15 ? 2 : r < .27 ? 1 : 0]]; } return [Math.abs(y) > .9 - .1 * v ? wet[5] : wet[v < .45 ? 0 : v < .515 ? 1 : v < .53 ? 4 : v < .62 ? 2 : 3]]; }, .22); i = ball(i, Math.floor(N * .16), 0, 0, R * 1.035, (x, y, z) => { const v = fbm(x * 2.4 + 20, y * 4.6, z * 2.4, 4); return [b ? [1, 1, 1] : C('#5a1420'), 1, v > .6 ? .5 : 0]; }, .3); const m = i + Math.floor(N * .035); i = m; { const r = R * .15, n = Math.floor(N * .035), g = ['#2c0512', '#2c0512'].map(C); ball(m - n, n, 0, 0, r, () => [g[0], 1, 0]); for (let j = m - n; j < m; j++) { TO[j * 4] += R * 1.2; TO[j * 4 + 1] += R * .3; TO[j * 4 + 3] = .17; } } field(i, sky, STAR, .5, 2.4, 0); for (; i < N; i++) TO[i * 4 + 2] = -600; },
+    pair: () => ({p: [.46, .8], s: 1.05, bound: true}) },
+  { bg: '#ffd0cc', ink: '#2b0210', cast: [['comet', -.12, -.86, .8], ['cloud', .42, -.72, .75]], t: [10.1367 + yr], age: ['13.7 billion years in'], w: 106, k: 15, c: 5, hole: 1.35, sfx: 'pop',
+    say: ['They spend a while inside a dinosaur. Nobody asks how they got out.'],
+    make: () => { const L = paint(stage, 3, 2.02, dino); stage.u = L.u; lay(L, 0, stage.cx, stage.cy, C('#ffbdb9')); }, pair: () => ({at: [.14, .14], s: .95, bound: true}) },
+  { bg: '#ffe9e0', ink: '#2b0210', mug: () => [0, 0, stage.u * .3, {mouth: 3}, 'glass'], cast: [['cloud', -.8, -.62, .9], ['cloud', .82, -.3, .65], ['heart', -.78, .52, .45]], t: [10.13988 + yr], age: ['13.8 billion years in'], w: 110, k: 15, c: 5, hole: 1.35, sfx: 'pop',
+    say: ["Then they're a cloud, then rain, then a river, then somebody's soup. And this week, they're a glass of water. Yours."],
+    make: () => { const L = paint(stage, 1.7, 2.06, glass); stage.u = L.u; lay(L, 0, stage.cx, stage.cy, C('#ffd6ca')); }, pair: (b, t) => ({at: [.02, .0 + .03 * Math.sin(t * 1.3)], s: .95, bound: true}) },
+  { bg: '#d3182f', cast: [['planet', .86, -.74, .8], ['star', -.86, -.5, .6], ['heart', .84, .6, .55]], ink: '#ffffff', t: [10.13988 + yr, 10.13988 + yr], age: ['13.8 billion years in', '13.8 billion years in'], w: 112, k: 13, c: 4.8, hole: 1.5, lag: .5,
+    say: [`Which is why they're in your thumb now${who ? ', ' + who : ''}. Say hello.`, "Most of your atoms are hydrogen, and nearly all of it is left over from the first few minutes. So you're 13.8 billion years old. You look great."],
+    make: () => { const u = stage.S, c = ['#ffffff', '#ffe6d6', '#ffd0c8'].map(C); const L = comb({x: stage.cx - u * .76, y: stage.cy - u, w: u * 1.52, h: u * 2}, (x, y) => ridge((x - stage.cx) / u, (y - stage.cy) / u) ? c[h3(x | 0, y | 0, 2) < .86 ? 0 : h3(x | 0, y | 0, 5) < .5 ? 1 : 2] : null); lay(L, 0, stage.cx, stage.cy, C('#e0334a')); },
+    pair: () => ({p: [0, .08], s: 1.1, bound: true, hello: true}) },
+  { bg: '#3a0518', cast: [['moon', -.84, -.8, .8], ['ufo', .84, -.84, .6]], ink: '#ffffff', t: [10.13988 + yr], age: ['13.8 billion years in'], w: 114, k: 16, c: 5.5, hole: 1.4, sfx: 'pops',
+    say: [lap()], lap: true,
+    make: () => {
+      const h = Math.min(stage.h * .4, 300), x0 = wide ? W * .37 : 0, r = {x: x0, y: wide ? H - h : stage.y + stage.h - h, w: W - x0, h}, A = r.w / h;
+      const L = paint(r, A, 1, x => { const cols = ['#7a1133', '#8f1a3e', '#640d2a']; let X = -A / 2, k = 0; while (X < A / 2) { const w = .1 + h3(k, 1, 1) * .15, e = clamp((X + A / 2) / (A * .3), wide ? .1 : .5, 1), t = .5 - (.24 + h3(k, 2, 1) * .62) * e; x.fillStyle = cols[k % 3]; x.fillRect(X, t, w + .004, 1); if (h3(k, 3, 1) > .72) x.fillRect(X + w * .45, t - .09, w * .1, .1); x.fillStyle = '#ffd45e'; for (let a = X + .024; a < X + w - .03; a += .042) for (let b = t + .035; b < .47; b += .06) if (h3(a * 999 | 0, b * 999 | 0, 4) > .55) x.fillRect(a, b, .022, .03); X += w; k++; } }, .46);
+      lay(L, 0, stage.cx, stage.cy); const c = ['#ff5a6e', '#ff9fb0', '#ffc93c', '#ff4a3d', '#ffe9d6', '#ff7d8c', '#ffd45e'].map(C), n0 = L.length, S = stage.S;
+      for (let i = n0; i < N; i++) { const b = i % 7; if (i % 23 === 0) { put(i, (rand() - .5) * W * 2, (rand() - .1) * H * 1.4, -500, 0, pick(sky), 1 + rand() * 2); continue; } put(i, ((b * .37 + .1) % 1 - .5) * stage.w * .86, S * (.1 + ((b * .61) % 1) * .62), -60, 10 + b, rand() < .85 ? c[b] : c[5], 1.8 + rand() * 2.4); } },
+    pair: () => ({p: [wide ? .55 : .3, wide ? -.62 : -.4], s: 1.1, bound: true, stare: [.1, 1]}) },
+  { bg: '#0d0104', cute: 2, ink: '#ffffff', t: [100 + yr, 100 + yr, 100 + yr], age: ['A googol years in', 'A googol years in', 'A googol years in'], w: 125, k: 1.6, c: 2, mid: 'c', fade: 6.5, slow: 2.6, hole: 1.6, sfx: 'end',
+    say: ['Eventually the stars burn out and everything drifts apart. It gets very cold and very dark, and nothing happens, forever.', 'Well. Nearly everything drifts apart.', "But that's a googol years away. Somebody would like a word with you first."],
+    make: () => { field(0, ['#ffffff', '#ffb37a', '#ff6b6b', '#ff9fb0'].map(C), () => 1.2 + rand() * 3.4, .5, 2.4, 300); }, pair: () => ({p: [0, .05], s: 1.45, bound: true, dim: true}) },
+  { bg: '#ffe0da', ink: '#2b0210', cast: [['planet', -.66, -.54, 1], ['star', .08, -.6, .55], ['rocket', .74, -.54, .95], ['moon', -.72, .62, .8], ['heart', .74, .58, .6]], t: [10.13988 + yr], age: ['13.8 billion years in, so far'], w: 100, set: 3.4, k: 14, c: 5, lag: .9, slow: 1.7, mid: 'c', poem: true, flat: true, hole: 1.2, back: true, sfx: 'snap', say: [''],
+    make: () => letters(), pair: () => ({px: endSpot, s: 1, bound: true}) }
+];
+const mixHex = (a, b, k) => '#' + a.map((v, i) => Math.round(lerp(v, b[i], k) * 255).toString(16).padStart(2, '0')).join('');
+const SKY = [[0, '#22030e'], [.14, '#330515'], [.34, '#5c0a22'], [.52, '#8f0f2c'], [.68, '#c41b38'], [.76, '#f58a8f'], [.88, '#ffbdb5'], [1, '#ffe4da']].map(([k, c]) => [k, C(c)]);
+const lum = h => C(h).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+VERSES.forEach((v, i) => { // midnight to dawn, then back to midnight for the last word
+  const last = i === VERSES.length - 1, k = i / Math.max(1, VERSES.length - 2), j = Math.max(1, SKY.findIndex(q => q[0] >= Math.min(1, k))), A = SKY[j - 1], B = SKY[j], sun = k > .7, con = h => { const l = lum(h); return Math.max(1.05 / (l + .05), (l + .05) / (lum('#2b0210') + .05)); }, extra = {2: ['star', .5], 4: ['cloud', .6], 6: ['comet', .7], 7: ['planet', .7], 9: ['cup', .72], 11: ['ufo', .6], 12: ['rocket', .7], 13: ['heart', .6], 15: ['star', .55], 16: ['rocket', .75], 18: ['heart', .6]}[i];
+  let bg = last ? '#22030e' : mixHex(A[1], B[1], clamp((k - A[0]) / (B[0] - A[0]), 0, 1)); while (con(bg) < (k > .7 ? 6.4 : 4.9)) bg = mixHex(C(bg), k > .7 ? [1, .93, .9] : [.1, 0, .03], .06);
+  const sleepy = /get some rest|sleep the whole night/.test(v.join(' ')), path = sun ? ['sun', lerp(-.72, .72, (k - .7) / .3), .92, {}] : ['moon', lerp(-.72, .72, k / .7), .82, {sleep: sleepy || i % 3 === 1}];
+  SCENES.push({ bg, ink: 1.05 / (lum(bg) + .05) > 4.9 ? '#ffffff' : '#2b0210', cute: 2, sky: last ? [['heart', 0, .5]] : i ? [[path[0], path[1], path[2], path[3]], ...(extra ? [[extra[0], path[1] > 0 ? path[1] - .95 : path[1] + .95, extra[1]]] : [])] : [], t: [10.13988 + yr], age: [''], live: true, w: 100, k: 22, c: 6.6, lag: .3, mid: 'c', poem: true, flat: true, verse: i, glow: i === 0 ? 5 : last ? 3 : 0, stars: last ? 1 : clamp(1 - k * 1.5, 0, 1), set: .95, say: [''], make: () => letters(), pair: () => ({px: endSpot, s: .95, bound: true, sleep: sleepy}) });
+});
+const STEPS = []; SCENES.forEach((s, i) => s.say.forEach((_, b) => STEPS.push([i, b])));
+
+/* ---------- the last page, set in type and then in dots ---------- */
+let endSpot = [0, 0], band = [0, 0];
+const GREET = [`Happy ${NY}${who ? ', ' + who : ''}`, "Now there's a poem. It's a long one, but you've just sat through 13.8 billion years."];
+const typeset = () => {
+  const el = $('poem'), v = sc.verse, add = (t, s, c) => { const e = document.createElement(t); e.textContent = s; if (c) e.className = c; el.append(e); }; el.replaceChildren(); el.style.left = '0px'; el.style.width = 'max-content';
+  if (v === undefined) { add('h2', GREET[0]); add('p', GREET[1], 'lead'); el.style.width = Math.min(W - 40, 540) + 'px'; } else VERSES[v].forEach(t => add('p', t));
+  const low = sc.verse === VERSES.length - 1 ? 100 : 76, top = 92, room = H - top - low - 48; let f = wide ? clamp(H * .037, 17, 29) : clamp(W * .051, 15.5, 25); el.style.fontSize = f + 'px'; for (let i = 0; i < 8 && el.offsetHeight > room && f > 11; i++) el.style.fontSize = (f *= .93) + 'px';
+  const h = el.offsetHeight, w = el.offsetWidth, y = sc.glow ? top + room - h : top + (room - h) * .46; el.style.left = Math.round((W - w) / 2) + 'px'; el.style.top = Math.round(y) + 'px'; endSpot = [W / 2, Math.min(H - low, y + h + 44)]; band = [86, y - 10];
+};
+const letters = () => {
+  typeset(); const k = 2, c = document.createElement('canvas'); c.width = W * k; c.height = H * k; const x = c.getContext('2d', {willReadFrequently: true}), ink = sc.ink, rg = document.createRange(); x.scale(k, k);
+  for (const el of $('poem').children) { // word by word, exactly where the browser put them
+    const s = getComputedStyle(el), n = el.firstChild; x.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; x.fillStyle = el.tagName === 'H2' ? '#c8102e' : ink; const m = x.measureText('Hg'), a = m.fontBoundingBoxAscent, d = m.fontBoundingBoxDescent;
+    for (const w of el.textContent.matchAll(/\S+/g)) { rg.setStart(n, w.index); rg.setEnd(n, w.index + w[0].length); const r = rg.getBoundingClientRect(); x.fillText(w[0], r.left, r.top + (r.height - a - d) / 2 + a); }
+  }
+  const p = $('poem').getBoundingClientRect(), x0 = Math.max(0, Math.floor(p.left * k) - 4), y0 = Math.max(0, Math.floor(p.top * k) - 4), w = Math.min(c.width - x0, Math.ceil(p.width * k) + 8), h = Math.min(c.height - y0, Math.ceil(p.height * k) + 8), px = x.getImageData(x0, y0, w, h).data, L = [];
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const o = (j * w + i) * 4; if (px[o + 3] > 120) L.push([(x0 + i) / k, (y0 + j) / k, [px[o] / 255, px[o + 1] / 255, px[o + 2] / 255]]); }
+  shuffle(L); const M = Math.floor(N * .72), n = L.length || 1, sz = clamp(Math.sqrt(n / 4 / M) * 1.3, .95, 2.2);
+  for (let i = 0; i < M; i++) { const q = L[i % n] || [W / 2, H / 2, [1, 1, 1]], z = i < n ? 0 : .4; put(i, q[0] + z * (rand() - .5) - W / 2, H / 2 - q[1] - z * (rand() - .5), 0, -5, q[2], sz); }
+  const gold = ['#eef0f7', '#ff4a55', '#ffc93c'].map(C), bh = band[1] - band[0], ns = Math.floor(N * .02);
+  for (let i = M; i < N; i++) { const a = h3(i, 1, 9), b = h3(i, 2, 9), g = i % Math.max(1, sc.glow || 1);
+    if (i - M < ns) put(i, (a - .5) * W * 1.1, (b - .5) * H * 1.1, -40, 0, sky[i % 4], h3(i, 3, 9) < (sc.stars || 0) ? 1 + 3.4 * h3(i, 4, 9) ** 4 : 0);
+    else if (sc.glow) put(i, ((g + .5) / sc.glow - .5) * Math.min(W * .86, 1000), H / 2 - band[0] - bh * (.36 + .22 * (g % 2)), -20, 10 + g, gold[g % 3], 1.5 + 2 * b);
+    else put(i, (a - .5) * W * 1.3, (b - .5) * H * 1.3, -40, 0, C(sc.bg), 0); }
+};
+
+/* ---------- graphics card plumbing ---------- */
+let G = null, cur = 0;
+const prog = (v, f, tf) => {
+  const P = gl.createProgram(); for (const [id, t] of [[v, gl.VERTEX_SHADER], [f, gl.FRAGMENT_SHADER]]) { const s = gl.createShader(t); gl.shaderSource(s, $(id).textContent.trim()); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(id + ': ' + gl.getShaderInfoLog(s)); gl.attachShader(P, s); }
+  if (tf) gl.transformFeedbackVaryings(P, tf, gl.INTERLEAVED_ATTRIBS); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(P));
+  const u = {}; for (let i = gl.getProgramParameter(P, gl.ACTIVE_UNIFORMS) - 1; i >= 0; i--) { const n = gl.getActiveUniform(P, i).name; u[n.replace('[0]', '')] = gl.getUniformLocation(P, n); } return {P, u};
+};
+const setup = () => {
+  const move = prog('vsMove', 'fsNone', ['oPos', 'oVel', 'oCol']), dot = prog('vsDot', 'fsDot'), bg = prog('vsBg', 'fsBg');
+  const buf = (d, use) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, use); return b; };
+  const st = new Float32Array(N * 11); for (let i = 0; i < N; i++) { const a = Math.random() * TAU, r = Math.random() * 8; st.set([Math.cos(a) * r, Math.sin(a) * r, 0, 0, 0, 0, 0, 1, 1, 1, 1], i * 11); }
+  const rn = new Float32Array(N * 4).map(Math.random), state = [buf(st, gl.DYNAMIC_COPY), buf(st, gl.DYNAMIC_COPY)], to = buf(TO, gl.DYNAMIC_DRAW), tint = buf(TINT, gl.DYNAMIC_DRAW), rnd = buf(rn, gl.STATIC_DRAW);
+  const vao = (P, list) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); for (const [n, b, size, stride, off] of list) { const l = gl.getAttribLocation(P, n); if (l < 0) continue; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, stride, off); } return v; };
+  const vm = state.map(s => vao(move.P, [['aPos', s, 4, 44, 0], ['aVel', s, 3, 44, 16], ['aCol', s, 4, 44, 28], ['aTo', to, 4, 0, 0], ['aTint', tint, 4, 0, 0], ['aRnd', rnd, 4, 0, 0]])), vd = state.map(s => vao(dot.P, [['aPos', s, 4, 44, 0], ['aCol', s, 4, 44, 28]]));
+  const vb = vao(bg.P, [['aP', buf(new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW), 2, 0, 0]]); gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, null);
+  G = {move, dot, bg, state, to, tint, vm, vd, vb, tf: gl.createTransformFeedback(), aa: gl.getParameter(gl.SAMPLES) > 1};
+};
+const send = () => { if (!G) return; for (const [b, d] of [[G.to, TO], [G.tint, TINT]]) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, d); } gl.bindBuffer(gl.ARRAY_BUFFER, null); };
+
+/* ---------- turning the page ---------- */
+let step = -1, sc = SCENES[0], beat = 0, time = 0, sceneT = 0, beatT = 0, boom = 0, preT = -1, fade = 0, taps = 0, lastTap = -1, idleN = 0, words = 0, polish = 0;
+let mid = [0, 0, 0], wipe = {a: C('#2a0410'), b: C('#2a0410'), t: 1, d: .8, x: 0, y: 0, back: false}, boxes = new Float32Array(16);
+const clock = {from: -43, to: -43, t: 1, d: 1.1, label: ''};
+const age = x => {
+  const p = (n, u) => `${n} ${u}${n === 1 || n === '1' ? '' : 's'} in`, s = 10 ** x, y = 10 ** (x - yr);
+  if (x < -4) return `10^${Math.round(x)} seconds in`; if (x < 0) return p(s.toFixed(Math.ceil(-x)), 'second'); if (s < 60) return p(Math.round(s), 'second'); if (s < 3600) return p(Math.round(s / 60), 'minute'); if (s < 86400) return p(Math.round(s / 3600), 'hour'); if (y < 1) return p(Math.round(s / 86400), 'day');
+  if (y < 1e6) return p(Number(y.toPrecision(3)).toLocaleString('en'), 'year'); if (y < 1e9) return `${Math.round(y / 1e6)} million years in`; if (y < 1e12) return `${(y / 1e9).toFixed(1)} billion years in`; if (y < 1e15) return `${Math.round(y / 1e12)} trillion years in`; return `10^${Math.round(x - yr)} years in`;
+};
+const measure = () => { // the picture gets whatever room the longest line leaves
+  W = innerWidth; H = innerHeight; wide = W / H > 1.15; const say = $('say'), keep = say.textContent; let h = 0; say.style.minHeight = ''; for (const t of sc.say) { say.textContent = t; h = Math.max(h, say.offsetHeight); } say.style.minHeight = h + 'px'; say.textContent = keep;
+  const t = $('talk').getBoundingClientRect(), x = wide ? W * .39 : 14, y = wide ? 66 : 92, w = (wide ? W * .985 : W - 14) - x, b = wide ? H - 26 : t.top - 20;
+  stage = {x, y, w, h: Math.max(120, b - y)}; stage.cx = x + w / 2; stage.cy = y + stage.h / 2; stage.S = Math.min(w, stage.h) / 2; stage.u = stage.S;
+  mid = sc.mid === 'c' ? [0, 0, 0] : [stage.cx - W / 2, H / 2 - stage.cy, 0];
+};
+const box = (i, el, pad) => { const r = el.getBoundingClientRect(); boxes.set(r.width && el.textContent ? [r.left + r.width / 2 - W / 2, H / 2 - r.top - r.height / 2, r.width / 2 + pad, r.height / 2 + pad] : [9e4, 9e4, 1, 1], i * 4); };
+const clearings = () => { box(3, $('clock'), 0); if (sc.poem) { boxes.set([9e4, 9e4, 1, 1], 8); box(0, $('poem'), 4); box(1, $('age'), 0); return; } $('say').textContent ? (() => { const r = document.createRange(); r.selectNodeContents($('say')); box(0, {getBoundingClientRect: () => r.getBoundingClientRect(), textContent: 1}, 2); })() : box(0, $('say'), 0); box(1, $('age'), 0); box(2, $('hint').classList.contains('on') ? $('hint') : {getBoundingClientRect: () => ({width: 0})}, -2); };
+const build = () => { seed = 77 + step * 0 + SCENES.indexOf(sc) * 991; sc.make(beat); send(); };
+const go = (n, first) => {
+  n = clamp(n, 0, STEPS.length - 1); if (n === step && !first) return; const fwd = n > step, [i, b] = STEPS[n], was = sc, fresh = first || SCENES[i] !== sc; step = n; sc = SCENES[i]; if (sc.lap) sc.say[0] = lap(); beat = b; beatT = 0; words = 0; idleN = 0;
+  $('say').classList.remove('on'); $('say').textContent = sc.say[b]; $('hint').classList.remove('on'); $('back').hidden = n === 0; document.documentElement.style.setProperty('--w', sc.w + '%'); document.documentElement.style.setProperty('--wa', Math.min(sc.w, 84) + '%');
+  $('talk').style.visibility = sc.poem ? 'hidden' : ''; $('end').hidden = $('turn').hidden = true; $('poem').classList.remove('on'); polish = 0; $('skip').hidden = n !== 0 || !been();
+  if (fresh) {
+    sceneT = 0; fade = 0; preT = -1; const from = PAIR.on ? [PAIR.px, PAIR.py] : [W / 2, H / 2]; measure();
+    wipe = {a: wipe.t < .5 ? wipe.a : wipe.b, b: C(sc.bg), t: first ? 1 : 0, d: sc.wipe || (sc.poem ? 1.3 : .75), x: from[0], y: from[1], back: !!sc.back};
+    const paintUI = () => { const s = document.documentElement.style; s.setProperty('--ink', sc.ink); s.setProperty('--bg', sc.bg); }; first ? paintUI() : setTimeout(paintUI, sc.wipe ? 90 : 260);
+    PAIR.t = 0; if (!fwd || !sc.bind) PAIR.wait = 0; else PAIR.wait = sc.bind;
+  }
+  if (sc.pre && b === 0 && fwd && !calm) { seed = 5; ball(0, N, 0, 0, stage.S * .24, () => [C('#ffd45e')], 0, 2.6); send(); preT = sc.pre; } else { build(); if (sc.boom && b === 0 && fwd && !calm) boom = sc.boom * Math.min(1, Math.max(W, H) / 1100); if (fresh && fwd) sfx(sc.sfx); }
+  if (sc.fade && b > 0) fade = 1.1;
+  Object.assign(clock, {from: clock.t < 1 ? lerp(clock.from, clock.to, clock.t) : clock.to, to: sc.t[b], t: first || sc.t[b] === clock.to ? 1 : 0, d: sc.slow || 1.1, label: sc.live ? live() : sc.age[b]}); if (clock.t === 1) $('age').textContent = clock.label;
+  tone(i); sec = -1; tick(); clearings();
+};
+const been = () => { try { return localStorage.getItem('dot') === '1'; } catch (e) { return false; } };
+const live = () => { const d = Date.now() - T0, s = Math.floor(Math.abs(d) / 1000), [n, u] = s < 60 ? [s, 'second'] : s < 3600 ? [Math.floor(s / 60), 'minute'] : s < 86400 ? [Math.floor(s / 3600), 'hour'] : [Math.floor(s / 86400), 'day']; return `${n} ${u}${n === 1 ? '' : 's'} ${d < 0 ? 'to' : 'into'} ${NY}`; };
+let sec = -1, wasD = Date.now() - T0, party = 0;
+const tick = () => { // her own device's clock, every second, on every page
+  const n = new Date(), d = n - T0, q = Math.floor(n / 1000); if (q === sec) return; sec = q;
+  if (wasD < 0 && d >= 0) { if (d < 6e4) { party = 12; if (!calm && !sc.poem) boom = 1100; sfx('bang'); sfx('pops'); } if (sc.lap) { sc.say[0] = lap(); $('say').textContent = sc.say[0]; } } wasD = d;
+  const time12 = n.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit', second: '2-digit'}), left = Math.ceil(-d / 1000), pad = v => String(v).padStart(2, '0'), date = n.toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
+  const down = left > 0 && left <= 86400 ? `${left >= 3600 ? Math.floor(left / 3600) + ':' + pad(Math.floor(left / 60) % 60) : Math.floor(left / 60)}:${pad(left % 60)} to ${NY}` : '';
+  const text = party > 0 ? `It's ${NY}. Happy new year. Carry on.` : down && left <= 10 ? `${left}` : `${time12}, ${down && !sc.live ? down : date}`; party--;
+  for (const e of document.querySelectorAll('.clk')) { const w = e.textContent.length; e.textContent = text; e.classList.toggle('near', party >= 0 || (left > 0 && left <= 60)); if (w !== text.length && e.id) box(3, $('clock'), 0); }
+  $('orb').style.setProperty('--sec', n.getSeconds() * 6 + 'deg');
+};
+const next = () => { if (step === STEPS.length - 1 || time - lastTap < .32) return; lastTap = time; taps++; go(step + 1); };
+
+/* ---------- the couple ---------- */
+const px = $('pair'), x2 = px.getContext('2d'), PAIR = {on: false, px: 0, py: 0, ex: 0, ey: 0, b: 0, a: 0, t: 0, wait: 0, s: 1.5, blink: 2, vis: 0, visE: 0};
+const PINK = '#ff5468', LIME = '#ffd23f', INKY = '#2b0210';
+const face = (x, y, r, fill, o) => {
+  if (r < (o.body === false ? .05 : 1)) return; const {lx = 0, ly = 0, mouth = 1, dark, body = true, alpha = 1, sleep, angry, light, zz} = o, ink = light ? '#fff3ea' : INKY; x2.save(); x2.globalAlpha *= alpha; x2.translate(x, y); x2.scale(r, r); x2.lineCap = x2.lineJoin = 'round';
+  const l = Math.hypot(lx, ly) || 1, dx = lx / l * .15, dy = ly / l * .12, shut = sleep || blinkNow();
+  if (body && !dark) { x2.beginPath(); x2.arc(0, 0, 1, 0, TAU); x2.lineWidth = Math.max(4 / r, .34); x2.strokeStyle = '#fff'; x2.stroke(); x2.lineWidth = Math.max(2 / r, .15); x2.strokeStyle = INKY; x2.stroke(); x2.fillStyle = fill; x2.fill(); x2.fillStyle = 'rgba(255,255,255,.55)'; x2.beginPath(); x2.ellipse(-.45, -.56, .22, .12, -.7, 0, TAU); x2.fill(); }
+  if (dark) { for (const s of [-1, 1]) { x2.fillStyle = '#fff'; x2.beginPath(); x2.ellipse(s * .36 + dx, dy, .24, shut ? .03 : .3, 0, 0, TAU); x2.fill(); if (!shut) { x2.fillStyle = '#140206'; x2.beginPath(); x2.arc(s * .36 + dx * 1.7, dy * 1.7, .13, 0, TAU); x2.fill(); } } x2.restore(); return; }
+  x2.translate(dx, dy); x2.fillStyle = light ? 'rgba(255,120,120,.75)' : fill === PINK ? 'rgba(255,214,214,.75)' : 'rgba(255,92,118,.5)'; for (const s of [-1, 1]) { x2.beginPath(); x2.ellipse(s * .62, .3, .15, .095, 0, 0, TAU); x2.fill(); }
+  x2.strokeStyle = x2.fillStyle = ink; x2.lineWidth = .085;
+  for (const s of [-1, 1]) { x2.beginPath(); if (shut) { x2.arc(s * .38, .0, .14, .15 * Math.PI, .85 * Math.PI); x2.stroke(); } else { x2.fillStyle = ink; x2.ellipse(s * .38, .03, .125, .17, 0, 0, TAU); x2.fill(); x2.fillStyle = light ? '#2b0210' : '#fff'; x2.beginPath(); x2.arc(s * .38 - .04, -.04, .052, 0, TAU); x2.arc(s * .38 + .045, .09, .026, 0, TAU); x2.fill(); } if (angry) { x2.beginPath(); x2.moveTo(s * .56, -.32); x2.lineTo(s * .24, -.2); x2.stroke(); } }
+  x2.beginPath(); if (mouth === 0) { x2.moveTo(-.12, .3); x2.lineTo(.12, .3); x2.stroke(); } else if (mouth === 2) { x2.fillStyle = ink; x2.ellipse(0, .32, .08, .11, 0, 0, TAU); x2.fill(); } else if (mouth < 0) { x2.arc(0, .42, .14, 1.2 * Math.PI, 1.8 * Math.PI); x2.stroke(); } else if (mouth === 3) { x2.fillStyle = ink; x2.moveTo(-.17, .2); x2.quadraticCurveTo(0, .16, .17, .2); x2.quadraticCurveTo(.15, .46, 0, .46); x2.quadraticCurveTo(-.15, .46, -.17, .2); x2.fill(); x2.fillStyle = '#ff6b7a'; x2.beginPath(); x2.ellipse(0, .4, .08, .05, 0, 0, TAU); x2.fill(); } else { x2.arc(0, .2, .13, .1 * Math.PI, .9 * Math.PI); x2.stroke(); }
+  if (zz) { x2.fillStyle = sc.ink; x2.font = '600 .42px Fredoka, sans-serif'; for (let i = 0; i < 3; i++) { const q = (time * .35 + i / 3) % 1; x2.globalAlpha = Math.sin(q * Math.PI); x2.save(); x2.translate(1.02 + q * .5, -.7 - q * .9); x2.scale(.6 + q * .6, .6 + q * .6); x2.fillText('z', 0, 0); x2.restore(); } }
+  x2.restore();
+};
+
+/* ---------- the rest of the universe, as stickers ---------- */
+const P2 = f => { const p = new Path2D(); f(p); return p; }, disc = (x, y, a, b = a, rot = 0) => P2(p => p.ellipse(x, y, a, b, rot, 0, TAU)), polar = (f, n = 90) => P2(p => { for (let i = 0; i <= n; i++) { const a = i / n * TAU, q = f(a); p[i ? 'lineTo' : 'moveTo'](Math.sin(a) * q, -Math.cos(a) * q); } p.closePath(); });
+const stick = (parts, rim = true) => { x2.lineJoin = x2.lineCap = 'round'; if (rim) { x2.strokeStyle = '#fff'; x2.lineWidth = .38; for (const [p] of parts) x2.stroke(p); } x2.strokeStyle = INKY; x2.lineWidth = .15; for (const [p] of parts) x2.stroke(p); for (const [p, c] of parts) { x2.fillStyle = c; x2.fill(p); } };
+const dab = (p, c) => { x2.fillStyle = c; x2.fill(p); };
+const SHAPE = {
+  star: polar(a => .8 + .22 * Math.cos(5 * a)), sun: polar(a => 1 + .11 * Math.cos(12 * a), 160), heart: P2(p => { p.moveTo(0, .85); p.bezierCurveTo(-1.3, 0, -.95, -.95, -.35, -.85); p.bezierCurveTo(-.12, -.8, 0, -.6, 0, -.5); p.bezierCurveTo(0, -.6, .12, -.8, .35, -.85); p.bezierCurveTo(.95, -.95, 1.3, 0, 0, .85); p.closePath(); }),
+  cap: P2(p => { p.moveTo(-.86, -.32); p.quadraticCurveTo(-.62, -1.42, .3, -1.32); p.quadraticCurveTo(1.02, -1.24, 1.12, -.62); p.quadraticCurveTo(.86, -.92, .5, -.82); p.quadraticCurveTo(.5, -.72, .52, -.72); p.quadraticCurveTo(-.2, -.86, -.86, -.32); p.closePath(); }),
+  hull: P2(p => { p.moveTo(0, -1.25); p.quadraticCurveTo(.74, -.62, .52, .55); p.lineTo(-.52, .55); p.quadraticCurveTo(-.74, -.62, 0, -1.25); p.closePath(); }), nose: P2(p => { p.moveTo(0, -1.25); p.quadraticCurveTo(.42, -.9, .53, -.5); p.quadraticCurveTo(0, -.66, -.53, -.5); p.quadraticCurveTo(-.42, -.9, 0, -1.25); p.closePath(); }),
+  finL: P2(p => { p.moveTo(-.5, -.02); p.quadraticCurveTo(-1.02, .2, -.94, .86); p.lineTo(-.46, .56); p.closePath(); }), finR: P2(p => { p.moveTo(.5, -.02); p.quadraticCurveTo(1.02, .2, .94, .86); p.lineTo(.46, .56); p.closePath(); }),
+  tail: P2(p => { p.moveTo(-.62, -.42); p.quadraticCurveTo(.3, -1.05, 1.5, -1.12); p.quadraticCurveTo(1.05, -.86, .98, -.74); p.quadraticCurveTo(1.35, -.68, 1.62, -.5); p.quadraticCurveTo(1.05, -.42, .92, -.26); p.quadraticCurveTo(1.2, -.12, 1.34, .1); p.quadraticCurveTo(.6, .1, .0, .78); p.closePath(); }), dome: P2(p => { p.arc(0, -.1, .62, Math.PI, 0); p.closePath(); }), mugs: P2(p => { p.moveTo(-.72, -.5); p.lineTo(.62, -.5); p.quadraticCurveTo(.62, .8, -.05, .8); p.quadraticCurveTo(-.72, .8, -.72, -.5); p.closePath(); }), ear: P2(p => p.ellipse(.68, -.02, .3, .34, 0, 0, TAU))
+};
+const mini = (y, k, o) => face(0, y, k, '', {body: false, ...o});
+const DRAW = {
+  star: o => { stick([[SHAPE.star, '#ffc93c']]); mini(.04, .6, o); }, heart: o => { stick([[SHAPE.heart, '#ff4a5e']]); dab(disc(-.46, -.52, .15, .09, -.6), 'rgba(255,255,255,.6)'); mini(-.18, .62, o); },
+  sun: o => { stick([[SHAPE.sun, '#ff9a4d']]); dab(disc(0, 0, .8), '#ffd45e'); mini(0, .82, {mouth: 3, ...o}); },
+  moon: o => { stick([[disc(0, 0, .92), '#ffeccb']]); for (const [x, y, q] of [[.5, .5, .15], [-.62, .42, .1], [.1, .72, .09]]) dab(disc(x, y, q), '#f5d3a8'); mini(.06, .82, o); stick([[SHAPE.cap, '#e01e37']], false); stick([[disc(1.12, -.5, .17), '#ffffff']], false); },
+  planet: o => { const ring = (a, b) => { const p = P2(q => q.ellipse(0, .2, 1.42, .4, -.28, a, b)); x2.lineCap = 'round'; for (const [c, w] of [['#fff', .56], [INKY, .36], ['#ffd45e', .2]]) { x2.strokeStyle = c; x2.lineWidth = w; x2.stroke(p); } }; ring(0, TAU); stick([[disc(0, 0, .84), '#ff7d8c']]); x2.save(); x2.clip(disc(0, 0, .84)); dab(disc(-.1, -.72, 1, .24, -.2), '#ffa9b1'); dab(disc(.3, .66, 1, .2, -.2), '#e8485f'); x2.restore(); const p = P2(q => q.ellipse(0, .2, 1.42, .4, -.28, .12, Math.PI - .12)); for (const [c, w] of [[INKY, .36], ['#ffd45e', .2]]) { x2.strokeStyle = c; x2.lineWidth = w; x2.stroke(p); } mini(-.2, .7, o); },
+  comet: o => { stick([[SHAPE.tail, '#ff9a8f'], [disc(-.42, .24, .64), '#ffc93c']]); dab(P2(p => { p.moveTo(-.2, -.3); p.quadraticCurveTo(.4, -.66, 1.0, -.74); p.quadraticCurveTo(.4, -.36, .05, .3); p.closePath(); }), '#ffd0c2'); stick([[disc(-.42, .24, .64), '#ffc93c']], false); x2.translate(-.42, .24); mini(0, .6, {mouth: 3, lx: -1, ly: .6, ...o}); },
+  rocket: o => { x2.rotate(.42); const f = 1.1 + .16 * Math.sin(time * 22), fl = P2(p => { p.moveTo(-.28, .58); p.quadraticCurveTo(-.36, f, 0, f + .32); p.quadraticCurveTo(.36, f, .28, .58); p.closePath(); }); stick([[fl, '#ffc93c'], [SHAPE.finL, '#e01e37'], [SHAPE.finR, '#e01e37'], [SHAPE.hull, '#fff3ea']]); stick([[SHAPE.finL, '#e01e37'], [SHAPE.finR, '#e01e37'], [SHAPE.hull, '#fff3ea']], false); dab(SHAPE.nose, '#e01e37'); mini(.06, .56, {mouth: o.scared ? 2 : 1, ...o}); },
+  ufo: o => { stick([[SHAPE.dome, '#ffe3dc'], [disc(0, .16, 1.24, .4), '#e01e37']]); mini(-.32, .5, o); stick([[disc(0, .16, 1.24, .4), '#e01e37']], false); for (let i = -2; i <= 2; i++) dab(disc(i * .46, .2 - Math.abs(i) * .035, .1), (Math.floor(time * 3) + i) % 2 ? '#ffd45e' : '#fff'); },
+  cloud: o => { stick([[disc(-.66, .16, .44), '#fff'], [disc(-.12, -.16, .6), '#fff'], [disc(.56, .08, .5), '#fff'], [disc(0, .3, .8, .32), '#fff']]); mini(.04, .66, o); },
+  cup: o => { for (let i = -1; i <= 1; i += 2) { x2.strokeStyle = 'rgba(255,255,255,.8)'; x2.lineCap = 'round'; x2.lineWidth = .1; x2.beginPath(); for (let q = 0; q <= 1; q += .1) x2.lineTo(i * .24 + Math.sin(q * 6 + time * 2.4) * .08, -.78 - q * .6); x2.stroke(); } stick([[SHAPE.ear, '#fff3ea'], [SHAPE.mugs, '#fff3ea']]); dab(disc(.72, -.02, .13, .17), sc.bg); stick([[SHAPE.mugs, '#fff3ea']], false); dab(P2(p => p.rect(-.7, -.48, 1.3, .16)), '#8a3a24'); x2.translate(-.05, .1); mini(0, .6, o); }
+};
+const CAST = {};
+const cast = dt => {
+  const list = sc.sky ? sc.sky.map(([k, a, z, o], i) => { const m = (W - $('poem').offsetWidth) / 2, side = m > 150; return [k, side ? (a < 0 ? m / 2 : W - m / 2) : W / 2 + a * W / 2, side ? H * (.3 + .28 * Math.abs(a)) : lerp(86, band[1] + 10, .56), side ? Math.min(z * 1.5, m * .33 / clamp(Math.min(W, H) / 13, 27, 50)) : z, o]; }) : (typeof sc.cast === 'function' ? sc.cast(beat) : sc.cast || []).map(([k, a, b, z, o]) => sc.poem ? [k, W / 2 + a * W / 2, H / 2 + b * H / 2, z, o] : [k, stage.cx + a * (stage.w / 2 - 12), stage.cy + b * (stage.h / 2 - 8), z, o]), u = clamp(Math.min(W, H) / 13, 27, 50), live = {}, n = {};
+  list.forEach(([k, x, y, z, o], i) => { n[k] = (n[k] || 0) + 1; const id = k + n[k], q = CAST[id] ||= {k, x, y, z, s: 0, v: 0, ph: Math.random() * 6}; live[id] = 1; const e = 1 - Math.exp(-dt * 2.6), R = u * z * (k === 'planet' || k === 'comet' ? 2 : 1.35); x = clamp(x, R, W - R); if (sceneT > .55 + i * .16 || q.s > .5) { q.v += ((1 - q.s) * 150 - q.v * 11) * dt; q.s += q.v * dt; } q.x += (x - q.x) * e; q.y += (y - q.y) * e; q.z += (z - q.z) * e; q.o = o || {}; });
+  for (const id in CAST) { const q = CAST[id]; if (!live[id]) { q.s -= dt * 5; if (q.s <= 0) { delete CAST[id]; continue; } } if (q.s < .02) continue;
+    const R = u * q.z, y = q.y + (calm ? 0 : Math.sin(time * 1.3 + q.ph) * R * .13), px = ptr.x - q.x, py = ptr.y - y, near = ptr.seen && Math.hypot(px, py) < R * 2.4;
+    x2.save(); x2.translate(q.x, y); x2.rotate(calm ? 0 : Math.sin(time * .9 + q.ph) * .09 + (near ? Math.sin(time * 17) * .1 : 0)); x2.scale(R * q.s, R * q.s); DRAW[q.k]({...(near ? {mouth: 3, lx: px, ly: py} : {}), ...q.o, ...(near ? {sleep: false} : {})}); x2.restore(); }
+  const m = sc.mug && sc.mug(beat, sceneT); if (m) { const [a, b, R, o, how] = m, x = how === 'c' ? W / 2 : how === 'glass' ? stage.cx : stage.cx + a * stage.S, y = how === 'c' ? H / 2 : how === 'glass' ? stage.cy + stage.u * .4 : stage.cy + b * stage.S, on = how === 'now' ? 1 : beat ? 1 : smooth(.7, 1.3, sceneT); face(x, y, R, '', {body: false, alpha: on, lx: ptr.seen ? ptr.x - x : 0, ly: ptr.seen ? ptr.y - y : 0, ...o}); }
+};
+const blinkNow = () => time % 3.7 < .12 || time % 9.1 < .1;
+const couple = dt => {
+  x2.setTransform(dpr, 0, 0, dpr, 0, 0); x2.clearRect(0, 0, W, H); cast(dt); const o = sc.pair && sc.pair(beat, sceneT + (beat ? 5 : 0)); PAIR.on = !!o; const show = o ? 1 : 0; PAIR.vis += (show - PAIR.vis) * Math.min(1, dt * 7); if (!o) { PAIR.b = 0; PAIR.new = true; return; }
+  const S = stage.S, U = stage.u, at = q => [stage.cx + q[0] * S, stage.cy - q[1] * S], tp = o.px || (o.at ? [stage.cx + o.at[0] * U, stage.cy + o.at[1] * U] : at(o.p)), k = 1 - Math.exp(-dt * 5), unit = clamp(Math.min(W, H) / 30, 13, 21);
+  if (PAIR.new) { PAIR.new = false; PAIR.px = tp[0]; PAIR.py = tp[1]; const e = o.e ? at(o.e) : tp; PAIR.ex = e[0]; PAIR.ey = e[1]; PAIR.s = o.s; }
+  PAIR.px += (tp[0] - PAIR.px) * k; PAIR.py += (tp[1] - PAIR.py) * k; PAIR.s += (o.s - PAIR.s) * k; PAIR.visE += ((o.noE ? 0 : 1) - PAIR.visE) * k; PAIR.wait -= dt;
+  const bound = o.bound && PAIR.wait <= 0; PAIR.b += ((bound ? 1 : 0) - PAIR.b) * (1 - Math.exp(-dt * (bound ? 4 : 9))); PAIR.a += dt * (calm ? 1 : o.dark || o.dim ? 1.1 : 2.3);
+  const R = unit * PAIR.s, orb = [PAIR.px + Math.cos(PAIR.a) * R * 2.05, PAIR.py + Math.sin(PAIR.a) * R * .95 - Math.cos(PAIR.a) * R * .55], fr = o.e ? at(o.e) : [PAIR.px + S * .8, PAIR.py - S * .5], fk = 1 - Math.exp(-dt * (o.shock ? 16 : 6));
+  PAIR.fx = (PAIR.fx ?? fr[0]) + (fr[0] - (PAIR.fx ?? fr[0])) * fk; PAIR.fy = (PAIR.fy ?? fr[1]) + (fr[1] - (PAIR.fy ?? fr[1])) * fk; PAIR.ex = lerp(PAIR.fx, orb[0], PAIR.b); PAIR.ey = lerp(PAIR.fy, orb[1], PAIR.b);
+  const rp = R * PAIR.vis, re = R * .6 * PAIR.vis * PAIR.visE, jx = sc.jit > 20000 ? Math.sin(time * 47) * 2 : 0, X = PAIR.px + jx, Y = PAIR.py, d = [PAIR.ex - X, PAIR.ey - Y], away = o.away ? -1 : 1, look = o.stare ? [at(o.stare)[0] - X, at(o.stare)[1] - Y] : o.hello ? [0, .001] : [d[0] * away, d[1] * away];
+  if (o.mates) { const r1 = S * .5, r2 = S * .27; face(stage.cx, stage.cy - S * .14, r1 * .72, '', {body: false, mouth: 0, lx: d[0] + 40, ly: 60}); face(stage.cx - S * .56, stage.cy + S * .32, r2 * .7, '', {body: false, mouth: 1, lx: 1, ly: 0}); }
+  if (PAIR.b > .5 && !o.dark) { x2.fillStyle = sc.ink; for (let i = 1; i < 16; i++) { const a = PAIR.a - i * .13; x2.globalAlpha = (1 - i / 16) * .8 * PAIR.b * PAIR.vis; const z = Math.sin(a) < 0; if (z && Math.abs(Math.cos(a)) < .48) continue; x2.beginPath(); x2.arc(X + Math.cos(a) * R * 2.05, Y + Math.sin(a) * R * .95 - Math.cos(a) * R * .55, R * .1 * (1 - i / 20), 0, TAU); x2.fill(); } x2.globalAlpha = 1; }
+  const E = () => face(PAIR.ex, PAIR.ey, re, LIME, {mouth: o.shock ? 2 : 0, lx: o.stare ? look[0] : o.hello ? 0 : -d[0] * away, ly: o.stare ? look[1] : o.hello ? .001 : -d[1] * away, dark: o.dark, sleep: o.sleep}), P = () => face(X, Y, rp, PINK, {mouth: o.shock ? 2 : o.sad ? -1 : 1, lx: look[0], ly: look[1], dark: o.dark, sleep: o.sleep});
+  if (PAIR.b > .5 && Math.sin(PAIR.a) < 0) { E(); P(); } else { P(); E(); }
+  if (sc.tags && PAIR.vis > .9) { x2.font = `700 ${Math.round(unit * 1.05)}px Fredoka, sans-serif`; x2.textAlign = 'center'; x2.lineJoin = 'round'; const tag = (t, x, y, r) => { x = clamp(x, 40, W - 40); x2.lineWidth = 7; x2.strokeStyle = sc.bg; x2.strokeText(t, x, y + r + unit * 1.5); x2.fillStyle = sc.ink; x2.fillText(t, x, y + r + unit * 1.5); }; tag('proton', X, Y, rp); if (PAIR.visE > .6) tag('electron', PAIR.ex, PAIR.ey, re); }
+};
+
+/* ---------- sound: hum that cools as the universe does ---------- */
+let ac = null, out = null, on = false, hum = null; const HUM = [55, 220, 196, 174.6, 146.8, 55, 110, 98, 82.4, 98, 110, 130.8, 146.8, 164.8, 41.2, 146.8];
+const note = (f0, f1, d, v, type = 'sine', wait = 0) => { if (!on || !ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + wait; o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + Math.min(.03, d / 4)); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(out); o.start(t); o.stop(t + d + .05); };
+const roar = (d, v, wait = 0) => { if (!on || !ac) return; const n = ac.sampleRate * d | 0, b = ac.createBuffer(1, n, ac.sampleRate), a = b.getChannelData(0); for (let i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2; const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime + wait; s.buffer = b; f.type = 'lowpass'; f.frequency.setValueAtTime(3200, t); f.frequency.exponentialRampToValueAtTime(90, t + d); g.gain.value = v; s.connect(f).connect(g).connect(out); s.start(t); };
+const sfx = n => { if (n === 'bang') { roar(3, .8); note(120, 28, 2, .6); } else if (n === 'snap') { note(520, 780, .16, .16, 'triangle', .9); note(780, 1170, .3, .14, 'triangle', 1.05); } else if (n === 'glow') { for (const f of [220, 277, 330, 440]) note(f, f * 1.01, 2.4, .08); } else if (n === 'pop') note(300, 620, .12, .2, 'triangle'); else if (n === 'pops') { for (let i = 0; i < 6; i++) roar(.7, .22, i * .55 + Math.random() * .2); } else if (n === 'end') note(196, 30, 6, .25); };
+const tone = i => { if (hum && ac) hum.forEach((o, j) => o.frequency.setTargetAtTime((HUM[i] ?? [146.8, 130.8, 110, 123.5][i % 4]) * [1, 1.5, 2.005][j], ac.currentTime, .5)); };
+$('snd').onclick = () => {
+  on = !on; try { if (on && !ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = .7; out.connect(ac.destination); const g = ac.createGain(); g.gain.value = .05; g.connect(out); hum = [1, .5, .25].map(v => { const o = ac.createOscillator(), a = ac.createGain(); a.gain.value = v; o.connect(a).connect(g); o.start(); return o; }); } ac?.resume(); if (out) out.gain.setTargetAtTime(on ? .7 : 0, ac.currentTime, .1); tone(STEPS[step][0]); } catch (e) { on = false; }
+  $('snd').textContent = on ? 'Sound on' : 'Sound off'; $('snd').setAttribute('aria-pressed', on);
+};
+
+/* ---------- hands ---------- */
+const ptr = {x: 0, y: 0, down: false, seen: false, moved: 0, push: 0, stir: 0};
+cv.addEventListener('pointerdown', e => { ptr.down = true; ptr.seen = true; ptr.moved = 0; ptr.x = e.clientX; ptr.y = e.clientY; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+addEventListener('pointermove', e => { if (ptr.down) ptr.moved += Math.hypot(e.clientX - ptr.x, e.clientY - ptr.y); ptr.x = e.clientX; ptr.y = e.clientY; if (e.pointerType === 'mouse') ptr.seen = true; ptr.stir = 1; });
+const up = e => { if (!ptr.down) return; ptr.down = false; if (e.pointerType !== 'mouse') ptr.seen = false; if (e.type === 'pointerup' && ptr.moved < 14) next(); };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); document.addEventListener('pointerleave', () => { ptr.seen = false; });
+addEventListener('keydown', e => { if (!$('whole').hidden) { if (e.key === 'Escape') $('shut').click(); return; } if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return; if ([' ', 'Enter', 'ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); next(); } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(step - 1); } });
+$('back').onclick = () => go(step - 1); $('again').onclick = () => { taps = 0; go(0); }; $('skip').onclick = () => go(STEPS.findIndex(([i]) => SCENES[i].verse === 0));
+{ const a = document.querySelector('#whole article'), h = document.createElement('h2'); h.textContent = GREET[0]; a.append(h); for (const v of VERSES) { const b = document.createElement('section'); for (const l of v) { const p = document.createElement('p'); p.textContent = l; b.append(p); } a.append(b); } }
+$('open').onclick = () => { $('whole').hidden = false; $('whole').scrollTop = 0; $('shut').focus(); }; $('shut').onclick = () => { $('whole').hidden = true; $('open').focus(); };
+
+/* ---------- every frame ---------- */
+const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; for (const c of [cv, px]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); } };
+const rot = () => { if (sc.flat) return [1, 0, 0, 0, 1, 0, 0, 0, 1]; const m = calm ? 0 : 1, a = (sc.tilt || 0) + (ptr.seen ? (ptr.y / H - .5) * .22 : 0) * m, b = (Math.sin(time * .5) * .07 + (ptr.seen ? (ptr.x / W - .5) * .3 : 0)) * m, z = sc.fade ? 1 + sceneT * .035 : 1, ca = Math.cos(a) * z, sa = Math.sin(a) * z, cb = Math.cos(b), sb = Math.sin(b); return [cb * z, sb * sa, -sb * ca, 0, ca, sa, sb * z, -cb * sa, cb * ca]; };
+const draw = dt => {
+  const {move, dot, bg} = G; let u = move.u; gl.useProgram(move.P); gl.bindVertexArray(G.vm[cur]);
+  gl.uniform1f(u.uDt, dt); gl.uniform1f(u.uT, time); gl.uniform1f(u.uAge, preT > 0 ? 9 : sceneT + (beat ? 9 : 0)); gl.uniform1f(u.uK, preT > 0 ? 34 : sc.k); gl.uniform1f(u.uC, preT > 0 ? 8 : sc.c); gl.uniform1f(u.uJit, preT > 0 ? 0 : (sc.jit || 0) * (calm ? .15 : 1)); gl.uniform1f(u.uLag, sc.lag ?? .25); gl.uniform1f(u.uBoom, boom); gl.uniform1f(u.uFade, fade); gl.uniform1f(u.uUnit, sc.glow ? Math.min(band[1] - band[0], W * .75) * .62 : stage.S); gl.uniform3f(u.uPtr, ptr.x - W / 2, H / 2 - ptr.y, ptr.push); gl.uniform3f(u.uMid, ...mid); gl.uniformMatrix3fv(u.uRot, false, rot()); boom = 0;
+  gl.enable(gl.RASTERIZER_DISCARD); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, G.tf); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, G.state[1 - cur]); gl.beginTransformFeedback(gl.POINTS); gl.drawArrays(gl.POINTS, 0, N); gl.endTransformFeedback(); gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, null); gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, null); gl.disable(gl.RASTERIZER_DISCARD); cur = 1 - cur;
+  gl.viewport(0, 0, cv.width, cv.height); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); gl.depthMask(false);
+  u = bg.u; gl.useProgram(bg.P); gl.bindVertexArray(G.vb); const e = wipe.t, k = 1 - (1 - e) ** 3, far = Math.hypot(Math.max(wipe.x, W - wipe.x), Math.max(wipe.y, H - wipe.y)) + 4, r = (wipe.back ? 1 - k : k) * far; gl.uniform3f(u.uA, ...(wipe.back ? wipe.b : wipe.a)); gl.uniform3f(u.uB, ...(wipe.back ? wipe.a : wipe.b)); gl.uniform3f(u.uWipe, wipe.x * dpr, (H - wipe.y) * dpr, e >= 1 && wipe.back ? -9 : r * dpr); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true);
+  { u = dot.u; gl.useProgram(dot.P); gl.bindVertexArray(G.vd[cur]); if (G.aa) gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.uniform2f(u.uHalf, W / 2, H / 2); gl.uniform1f(u.uDpr, dpr); gl.uniform1f(u.uShow, 1 - polish); gl.uniform1f(u.uCute, sc.cute || 0); gl.uniform4fv(u.uBox, boxes); const R = clamp(Math.min(W, H) / 30, 13, 21) * PAIR.s; gl.uniform3f(u.uHole, PAIR.px - W / 2, H / 2 - PAIR.py, PAIR.on && sc.hole && !sc.poem ? R * sc.hole : 0); gl.drawArrays(gl.POINTS, 0, N); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); }
+};
+let t0 = performance.now();
+const frame = now => {
+  const dt = Math.min(.034, Math.max(.001, (now - t0) / 1000)); t0 = now; time += dt; sceneT += dt; beatT += dt; if (wipe.t < 1) wipe.t = Math.min(1, wipe.t + dt / (calm ? .3 : wipe.d));
+  if (preT > 0 && (preT -= dt) <= 0) { preT = -1; sceneT = 0; build(); boom = sc.boom; sfx(sc.sfx); }
+  if (sc.fade && beat === 0) fade = smooth(1.2, sc.fade, sceneT) * 1.1;
+  tick();
+  if (clock.t < 1) { clock.t = Math.min(1, clock.t + dt / clock.d); const k = smooth(0, 1, clock.t); $('age').textContent = clock.t === 1 ? clock.label : age(lerp(clock.from, clock.to, k)); if (clock.t === 1) clearings(); }
+  if (!words && beatT > (step === 0 ? .2 : sceneT < 1 ? (sc.pre && beat === 0 ? 1 : sc.wipe ? 1.1 : .42) : .05)) { words = 1; $('say').classList.add('on'); clearings(); }
+  const wait = taps < 1 ? 1e9 : taps < 4 ? 1.8 : 7; if (!sc.poem && !$('hint').classList.contains('on') && beatT > wait) { $('hint').textContent = 'Tap anywhere to carry on'; $('hint').classList.add('on'); clearings(); }
+  if (sc.idle && idleN < sc.idle.length && beatT > 8 * (idleN + 1)) { $('say').textContent = sc.idle[idleN++]; clearings(); }
+  ptr.stir *= Math.exp(-dt * 3); ptr.push += ((ptr.seen ? (ptr.down ? 9000 : sc.poem ? 0 : 2600 * ptr.stir) : 0) - ptr.push) * Math.min(1, dt * 8);
+  if (sc.poem) {
+    const set = sceneT > (calm ? .4 : sc.set) && !ptr.down && ptr.push < 60, last = step === STEPS.length - 1; if ($('poem').classList.contains('on') !== set) $('poem').classList.toggle('on', set); polish = clamp(polish + (set ? dt * 2 : -dt * 9), 0, 1);
+    if (sc.live && clock.t === 1) { const t = live(); if (t !== $('age').textContent) $('age').textContent = t; }
+    if (sceneT > sc.set + .4) { if (last && $('end').hidden) { $('end').hidden = false; try { localStorage.setItem('dot', '1'); } catch (e) {} } if (!last && $('turn').hidden) { $('turn').textContent = sc.verse === undefined ? 'Tap for the first verse' : `Verse ${sc.verse + 1} of ${VERSES.length}`; $('turn').hidden = false; } }
+  }
+  if (G) draw(dt); else document.body.style.background = sc.bg; couple(dt); requestAnimationFrame(frame);
+};
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { size(); measure(); build(); clearings(); PAIR.new = true; }, 120); });
+cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', () => { try { setup(); send(); } catch (_) { G = null; } });
+const start = () => { size(); if (gl) try { setup(); } catch (e) { console.error(e); G = null; } if (!G) cv.style.opacity = 0; go(0, true); t0 = performance.now(); requestAnimationFrame(frame); };
+Promise.race([Promise.all(['700 40px Fredoka', '600 30px Fredoka', '400 20px "Libre Caslon Text"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2500))]).catch(() => {}).then(start);
+</script>
+</body>
+</html>
